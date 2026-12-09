@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162052-080C-HowardBrennanValaCHSHGraphRegularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime local dimension $d$, prove that the orthogonality graph $\\Gamma_{\\mathrm{CHSH}}$ of the specified two-qudit Clauser–Horne–Shimony–Holt (CHSH) construction has $d^3$ vertices and is $(2d-1)(d-1)$-regular. Its vertices are the distinct rank-one projectors $P_{j,k,a}$ defined below. Distinct vertices $P$ and $Q$ are adjacent exactly when $PQ=0$.",
+          "title": "Howard–Brennan–Vala conjecture on regularity of the qudit Clauser–Horne–Shimony–Holt orthogonality graph",
+          "value": "The conjecture fixes the number of mutually exclusive rank-one CHSH outcomes adjacent to each outcome in every prime local dimension."
+        },
+        "zh": {
+          "statement": "证明对每个素数局部维数 $d$，下述双量子多能级系统的 Clauser–Horne–Shimony–Holt（CHSH）构造的正交图 $\\Gamma_{\\mathrm{CHSH}}$ 都有 $d^3$ 个顶点，且每个顶点的度为 $(2d-1)(d-1)$。顶点是下文定义的互不相同的秩一投影 $P_{j,k,a}$。两个不同顶点 $P$ 和 $Q$ 相邻当且仅当 $PQ=0$。",
+          "title": "Howard–Brennan–Vala 的多能级 Clauser–Horne–Shimony–Holt 正交图正则性猜想",
+          "value": "该猜想给出每个素数局部维数下，与任一秩一 CHSH 测量结果互斥的其他结果的确切数目。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Howard",
+          "Eoin Brennan",
+          "Jiri Vala"
+        ],
+        "locator": "arXiv:1501.04342v1, §3.2, p. 17, equation (72) and the paragraph introducing it.",
+        "path": "README.md",
+        "prior_credit": "Howard, Brennan and Vala proposed the conjecture and reported the degrees in local dimensions 2, 3, 5 and 7. The cited TrureTuring declaration proves the all-prime degree formula and proves injectivity, trace one and idempotence for the normalized vertex matrices.",
+        "revision": "04033b11a48705918fc2e901a9d4dce044a751ee",
+        "sha256": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f"
+      },
+      "state": "preparing",
+      "target_digest": "542e48c93bebd8bc4320184585e33f2b50ca0e5da695bbd16eab0e5fe27aad0b"
+    }
+  }
 }
