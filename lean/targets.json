@@ -24,6 +24,30 @@
           "value": "该猜想给出每个素数局部维数下，与任一秩一 CHSH 测量结果互斥的其他结果的确切数目。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime two uses the Pauli settings of Equation 66. All other primes use Equation 67 with two invertible in the cyclic field.",
+        "correspondence": {
+          "conclusion": "The image consists of distinct rank-one vertices, and the zero-product orthogonality graph has the degree specified in Equation 72 at every vertex.",
+          "correspondence": "Lean uses injectivity on cyclic triples for graph order, trace one and idempotence for the rank-one matrices, and the cardinality of the zero-product filter for degree.",
+          "definitions": "The local phase, shift, clock and the two setting families specify the normalized product projectors from the Bell decomposition.",
+          "hypotheses": "The local dimension is prime and shared by the two parties. The setting and outcome labels are cyclic residues, with separate Pauli settings for dimension two.",
+          "reviewer": "site-review-C2ehOC3-1OhHsvLSqU5bzdwEJ57iSaZqH1XP-NXfPJ4",
+          "scope": "The target covers the original all-prime CHSH graph family of Section 3.2, including the binary case, with the original conjecture attributed to the three paper authors.",
+          "source_statement": "Howard, Brennan and Vala state the graph order and conjecture its regularity in the paragraph and display of Equation 72 in Section 3.2 of the first arXiv version."
+        },
+        "dependencies": "The target imports Mathlib for finite cyclic arithmetic, complex matrices and matrix operations. The later proof cites the fixed upstream result separately.",
+        "domains": "Complex matrices index each local system by cyclic residues and the two-party basis by pairs of residues. The graph labels are triples of residues.",
+        "evidence": {
+          "audit_sha256": "24ce3cfd178c351cd1174d0f2ab276aff9cb6dfdc6ba41dd96b80ce941e2968e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "038d4b826539ebac61e5053022f406367022bb742c2131239c8b88c79227a9bf"
+        },
+        "nonvacuity": "Every prime provides a nonempty set of cyclic labels, and each pair of settings admits an outcome pair for every Alice outcome.",
+        "preparer": "site-publication-04033b11a48705918fc2e901a9d4dce044a751ee",
+        "reviewer": "site-review-C2ehOC3-1OhHsvLSqU5bzdwEJ57iSaZqH1XP-NXfPJ4",
+        "source_sha256": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f",
+        "target_digest": "542e48c93bebd8bc4320184585e33f2b50ca0e5da695bbd16eab0e5fe27aad0b"
+      },
       "source": {
         "authors": [
           "Mark Howard",
@@ -36,7 +60,7 @@
         "revision": "04033b11a48705918fc2e901a9d4dce044a751ee",
         "sha256": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "542e48c93bebd8bc4320184585e33f2b50ca0e5da695bbd16eab0e5fe27aad0b"
     }
   }
