@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime local dimension $d$, prove that the orthogonality graph $\\Gamma_{\\mathrm{CHSH}}$ of the specified two-qudit Clauser–Horne–Shimony–Holt (CHSH) construction has $d^3$ vertices and is $(2d-1)(d-1)$-regular.",
+      "id": "prime-local-dimension",
+      "lean_fragment": "  ∀ (p : ℕ), ∀ [Fact p.Prime],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the standard basis $\\lvert x\\rangle$ indexed by $\\mathbb{Z}/d\\mathbb{Z}$. Set $\\omega=\\exp(2\\pi i/d)$ and define $X\\lvert x\\rangle=\\lvert x+1\\rangle$ and $Z\\lvert x\\rangle=\\omega^x\\lvert x\\rangle$.",
+      "id": "pauli-basis",
+      "lean_fragment": "noncomputable def CHSH.phase (p : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / p)\n\n/-- The generalized Pauli shift, sending the basis vector at y to the one at y + 1. -/\ndef CHSH.shift (p : ℕ) [NeZero p] : Matrix (ZMod p) (ZMod p) ℂ :=\n  Matrix.circulant (fun i => if i = 1 then 1 else 0)\n\n/-- The generalized Pauli phase operator. -/\nnoncomputable def CHSH.clock (p : ℕ) : Matrix (ZMod p) (ZMod p) ℂ :=\n  Matrix.diagonal (fun i => CHSH.phase p ^ i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd $d$, let $h=2^{-1}$ in $\\mathbb{Z}/d\\mathbb{Z}$ and set\n$$\n A_j=\\omega^{j(j+1)}XZ^j,\\qquad\n B_k=\\omega^{h^2(k^2+2k)}XZ^{hk}.\n$$\nFor $d=2$, use $A_0=B_0=X$ and $A_1=B_1=Y=iXZ$.",
+      "id": "local-measurements",
+      "lean_fragment": "noncomputable def CHSH.aliceOp (p : ℕ) [Fact p.Prime] (j : ZMod p) :\n    Matrix (ZMod p) (ZMod p) ℂ :=\n  if p = 2 then\n    if j = 0 then CHSH.shift p else Complex.I • (CHSH.shift p * CHSH.clock p)\n  else\n    CHSH.phase p ^ (j * (j + 1)).val • (CHSH.shift p * CHSH.clock p ^ j.val)\n\n/-- Bob's setting from equations (66) and (67) of arXiv:1501.04342v1. -/\nnoncomputable def CHSH.bobOp (p : ℕ) [Fact p.Prime] (k : ZMod p) :\n    Matrix (ZMod p) (ZMod p) ℂ :=\n  if p = 2 then\n    if k = 0 then CHSH.shift p else Complex.I • (CHSH.shift p * CHSH.clock p)\n  else\n    let h : ZMod p := (2 : ZMod p)⁻¹\n    CHSH.phase p ^ (h ^ 2 * (k ^ 2 + 2 * k)).val •\n      (CHSH.shift p * CHSH.clock p ^ (h * k).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a measurement matrix $M$ and an outcome $a$, use the normalized spectral projector\n$$\n \\Pi^M[a]=\\frac{1}{d}\\sum_{m=0}^{d-1}\\omega^{-ma}M^m.\n$$",
+      "id": "normalized-local-spectral-projector",
+      "lean_fragment": "noncomputable def CHSH.eigenProj (p : ℕ) [Fact p.Prime]\n    (M : Matrix (ZMod p) (ZMod p) ℂ) (a : ZMod p) : Matrix (ZMod p) (ZMod p) ℂ :=\n  (p : ℂ)⁻¹ • ∑ m : Fin p,\n    CHSH.phase p ^ (-(m : ZMod p) * a).val • M ^ m.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $j,k,a\\in\\mathbb{Z}/d\\mathbb{Z}$ the construction gives\n$$\n P_{j,k,a}=\\Pi^{A_j}[a]\\otimes\\Pi^{B_k}[-jk-a].\n$$\nThe outcome indices are taken modulo $d$. The condition $a+b=-jk$ selects the tensor factors in the rank-one decomposition of the CHSH Bell operator.",
+      "id": "bell-selected-product-projectors",
+      "lean_fragment": "noncomputable def CHSH.vertexProj (p : ℕ) [Fact p.Prime] (v : ZMod p × ZMod p × ZMod p) :\n    Matrix (ZMod p × ZMod p) (ZMod p × ZMod p) ℂ :=\n  CHSH.eigenProj p (CHSH.aliceOp p v.1) v.2.2 ⊗ₖ\n    CHSH.eigenProj p (CHSH.bobOp p v.2.1) (-v.1 * v.2.1 - v.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its vertices are the distinct rank-one projectors $P_{j,k,a}$ defined below.",
+      "id": "distinct-rank-one-vertices",
+      "lean_fragment": "    Function.Injective (CHSH.vertexProj p) ∧\n      (∀ v, Matrix.trace (CHSH.vertexProj p v) = 1 ∧\n        CHSH.vertexProj p v * CHSH.vertexProj p v = CHSH.vertexProj p v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime local dimension $d$, prove that the orthogonality graph $\\Gamma_{\\mathrm{CHSH}}$ of the specified two-qudit Clauser–Horne–Shimony–Holt (CHSH) construction has $d^3$ vertices and is $(2d-1)(d-1)$-regular. Its vertices are the distinct rank-one projectors $P_{j,k,a}$ defined below. Distinct vertices $P$ and $Q$ are adjacent exactly when $PQ=0$.",
+      "id": "orthogonality-and-regularity",
+      "lean_fragment": "      ∀ v,\n        (Finset.univ.filter\n          (fun w => w ≠ v ∧ CHSH.vertexProj p v * CHSH.vertexProj p w = 0)).card =\n          (2 * p - 1) * (p - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04033b11a48705918fc2e901a9d4dce044a751ee",
+  "reading": {
+    "en": {
+      "contribution": "The target states the graph order and regularity for every prime local dimension. The order is the cube of the dimension. The degree is the product of twice the dimension minus one and the dimension minus one.",
+      "credit": "Mark Howard, Eoin Brennan and Jiri Vala proposed the regularity conjecture and reported examples in dimensions two, three, five and seven. The cited Trureturing formalization proves the degree formula and the accompanying vertex properties.",
+      "motivation": "The graph records exclusivity between pairs of rank-one measurement outcomes in a two-qudit Clauser–Horne–Shimony–Holt experiment. Its degree counts how many other outcomes are orthogonal to each outcome.",
+      "statement": "For every prime local dimension $d$, prove that the orthogonality graph $\\Gamma_{\\mathrm{CHSH}}$ of the specified two-qudit Clauser–Horne–Shimony–Holt (CHSH) construction has $d^3$ vertices and is $(2d-1)(d-1)$-regular. Its vertices are the distinct rank-one projectors $P_{j,k,a}$ defined below. Distinct vertices $P$ and $Q$ are adjacent exactly when $PQ=0$.",
+      "title": "Howard–Brennan–Vala conjecture on regularity of the qudit Clauser–Horne–Shimony–Holt orthogonality graph"
+    },
+    "zh": {
+      "contribution": "冻结命题给出每个素数局部维数下的顶点数和正则度。顶点数是局部维数的立方。正则度是两倍局部维数减一与局部维数减一的乘积。",
+      "credit": "马克·霍华德、欧因·布伦南和伊日·瓦拉提出了正则性猜想，并报告了维数二、三、五和七的例子。所引 Trureturing 形式化证明了正则度公式及相应的顶点性质。",
+      "motivation": "这个正交图记录双多能级量子系统中克劳泽、霍恩、希莫尼和霍尔特构造的秩一测量结果之间的互斥关系。顶点的度给出与该结果正交的其他结果的数目。",
+      "statement": "证明对每个素数局部维数 $d$，下述双量子多能级系统的 Clauser–Horne–Shimony–Holt（CHSH）构造的正交图 $\\Gamma_{\\mathrm{CHSH}}$ 都有 $d^3$ 个顶点，且每个顶点的度为 $(2d-1)(d-1)$。顶点是下文定义的互不相同的秩一投影 $P_{j,k,a}$。两个不同顶点 $P$ 和 $Q$ 相邻当且仅当 $PQ=0$。",
+      "title": "Howard–Brennan–Vala 的多能级 Clauser–Horne–Shimony–Holt 正交图正则性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162052-080C-HowardBrennanValaCHSHGraphRegularity",
+  "review_scope": {
+    "boundary_cases": "The prime two uses the Pauli settings of Equation 66. All other primes use Equation 67 with two invertible in the cyclic field.",
+    "correspondence": {
+      "conclusion": "The image consists of distinct rank-one vertices, and the zero-product orthogonality graph has the degree specified in Equation 72 at every vertex.",
+      "correspondence": "Lean uses injectivity on cyclic triples for graph order, trace one and idempotence for the rank-one matrices, and the cardinality of the zero-product filter for degree.",
+      "definitions": "The local phase, shift, clock and the two setting families specify the normalized product projectors from the Bell decomposition.",
+      "hypotheses": "The local dimension is prime and shared by the two parties. The setting and outcome labels are cyclic residues, with separate Pauli settings for dimension two.",
+      "reviewer": "site-review-C2ehOC3-1OhHsvLSqU5bzdwEJ57iSaZqH1XP-NXfPJ4",
+      "scope": "The target covers the original all-prime CHSH graph family of Section 3.2, including the binary case, with the original conjecture attributed to the three paper authors.",
+      "source_statement": "Howard, Brennan and Vala state the graph order and conjecture its regularity in the paragraph and display of Equation 72 in Section 3.2 of the first arXiv version."
+    },
+    "dependencies": "The target imports Mathlib for finite cyclic arithmetic, complex matrices and matrix operations. The later proof cites the fixed upstream result separately.",
+    "domains": "Complex matrices index each local system by cyclic residues and the two-party basis by pairs of residues. The graph labels are triples of residues.",
+    "nonvacuity": "Every prime provides a nonempty set of cyclic labels, and each pair of settings admits an outcome pair for every Alice outcome.",
+    "preparer": "site-publication-04033b11a48705918fc2e901a9d4dce044a751ee",
+    "reviewer": "site-review-C2ehOC3-1OhHsvLSqU5bzdwEJ57iSaZqH1XP-NXfPJ4",
+    "source_sha256": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f",
+    "target_digest": "542e48c93bebd8bc4320184585e33f2b50ca0e5da695bbd16eab0e5fe27aad0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Howard",
+      "Eoin Brennan",
+      "Jiri Vala"
+    ],
+    "locator": "arXiv:1501.04342v1, §3.2, p. 17, equation (72) and the paragraph introducing it.",
+    "path": "README.md",
+    "prior_credit": "Howard, Brennan and Vala proposed the conjecture and reported the degrees in local dimensions 2, 3, 5 and 7. The cited TrureTuring declaration proves the all-prime degree formula and proves injectivity, trace one and idempotence for the normalized vertex matrices.",
+    "revision": "04033b11a48705918fc2e901a9d4dce044a751ee",
+    "sha256": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f"
+  },
+  "source_digest": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f",
+  "sources": {
+    "README.md": {
+      "sha256": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Kronecker\n\n/-- The positive primitive phase for the standard cyclic basis. -/\nnoncomputable def CHSH.phase (p : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / p)\n\n/-- The generalized Pauli shift, sending the basis vector at y to the one at y + 1. -/\ndef CHSH.shift (p : ℕ) [NeZero p] : Matrix (ZMod p) (ZMod p) ℂ :=\n  Matrix.circulant (fun i => if i = 1 then 1 else 0)\n\n/-- The generalized Pauli phase operator. -/\nnoncomputable def CHSH.clock (p : ℕ) : Matrix (ZMod p) (ZMod p) ℂ :=\n  Matrix.diagonal (fun i => CHSH.phase p ^ i.val)\n\n/-- Alice's setting from equations (66) and (67) of arXiv:1501.04342v1. -/\nnoncomputable def CHSH.aliceOp (p : ℕ) [Fact p.Prime] (j : ZMod p) :\n    Matrix (ZMod p) (ZMod p) ℂ :=\n  if p = 2 then\n    if j = 0 then CHSH.shift p else Complex.I • (CHSH.shift p * CHSH.clock p)\n  else\n    CHSH.phase p ^ (j * (j + 1)).val • (CHSH.shift p * CHSH.clock p ^ j.val)\n\n/-- Bob's setting from equations (66) and (67) of arXiv:1501.04342v1. -/\nnoncomputable def CHSH.bobOp (p : ℕ) [Fact p.Prime] (k : ZMod p) :\n    Matrix (ZMod p) (ZMod p) ℂ :=\n  if p = 2 then\n    if k = 0 then CHSH.shift p else Complex.I • (CHSH.shift p * CHSH.clock p)\n  else\n    let h : ZMod p := (2 : ZMod p)⁻¹\n    CHSH.phase p ^ (h ^ 2 * (k ^ 2 + 2 * k)).val •\n      (CHSH.shift p * CHSH.clock p ^ (h * k).val)\n\n/-- The normalized spectral projector at the phase labelled by a. -/\nnoncomputable def CHSH.eigenProj (p : ℕ) [Fact p.Prime]\n    (M : Matrix (ZMod p) (ZMod p) ℂ) (a : ZMod p) : Matrix (ZMod p) (ZMod p) ℂ :=\n  (p : ℂ)⁻¹ • ∑ m : Fin p,\n    CHSH.phase p ^ (-(m : ZMod p) * a).val • M ^ m.val\n\n/-- The product projector with Alice's outcome a and Bob's outcome -j*k-a. -/\nnoncomputable def CHSH.vertexProj (p : ℕ) [Fact p.Prime] (v : ZMod p × ZMod p × ZMod p) :\n    Matrix (ZMod p × ZMod p) (ZMod p × ZMod p) ℂ :=\n  CHSH.eigenProj p (CHSH.aliceOp p v.1) v.2.2 ⊗ₖ\n    CHSH.eigenProj p (CHSH.bobOp p v.2.1) (-v.1 * v.2.1 - v.2.2)\n\n/-- The projector graph has p³ distinct vertices and the degree in equation (72). -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), ∀ [Fact p.Prime],\n    Function.Injective (CHSH.vertexProj p) ∧\n      (∀ v, Matrix.trace (CHSH.vertexProj p v) = 1 ∧\n        CHSH.vertexProj p v * CHSH.vertexProj p v = CHSH.vertexProj p v) ∧\n      ∀ v,\n        (Finset.univ.filter\n          (fun w => w ≠ v ∧ CHSH.vertexProj p v * CHSH.vertexProj p w = 0)).card =\n          (2 * p - 1) * (p - 1)\n",
+    "state": "preparing",
+    "target_digest": "542e48c93bebd8bc4320184585e33f2b50ca0e5da695bbd16eab0e5fe27aad0b"
+  },
+  "target_id": "proposition"
+}
