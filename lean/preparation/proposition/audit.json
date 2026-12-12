@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The even prime two occurs in Figure 2 and Equation 66. The odd primes are treated through Equation 67.",
+      "clause": "prime-local-dimension",
+      "conclusion": "The cardinality and degree obligations apply in every dimension admitted by the primality condition.",
+      "definitions": "The dimension of each party is the same prime, and the joint standard basis has two cyclic coordinates of that size.",
+      "dependencies": "Prime supplies positivity and the cyclic field instances used for the setting indices and odd-dimensional inverse.",
+      "hypotheses": "Section 2.1.1 explicitly assumes a prime dimension throughout. The graph conjecture inherits that assumption.",
+      "nonvacuity": "The premise holds for dimensions two and three, among others, and in each dimension the cyclic domain contains zero.",
+      "quantifiers": "The paper uses every prime local dimension. Lean quantifies over natural numbers equipped with a proof of primality.",
+      "scope_and_credit": "Howard, Brennan and Vala presented the conjecture in Equation 72 and illustrated it in dimensions two, three, five and seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift wraps from the last residue to zero. At dimension two the phase is negative one and the shift and clock give Pauli X and Z.",
+      "clause": "pauli-basis",
+      "conclusion": "The Lean phase, shift and clock implement the actions stated in Equation 1 of the first arXiv version.",
+      "definitions": "The phase has the positive sign. The circulant shift moves a basis vector forward by one and the diagonal clock multiplies by the matching phase power.",
+      "dependencies": "The matrix circulant convention uses row minus column, and the diagonal entries use the natural representatives of cyclic residues.",
+      "hypotheses": "The basis calculations use the paper’s cyclic index convention and prime local dimension.",
+      "nonvacuity": "The standard basis has exactly the prime number of cyclic labels, and each phase is nonzero.",
+      "quantifiers": "Each cyclic residue labels one vector in the standard basis of each local complex matrix space.",
+      "scope_and_credit": "Equation 1 of the source gives the phase and both Pauli actions. These are definitions used to construct the conjectured graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension two the zero setting is Pauli X and the one setting is imaginary unit times X times Z for both parties.",
+      "clause": "local-measurements",
+      "conclusion": "Equations 66 and 67 give the exact measurement matrices in the two Lean branches, including their scalar phases.",
+      "definitions": "For odd dimensions Alice uses the phase power given by her setting times its successor. Bob uses the square of the inverse of two times the sum of the setting squared and twice the setting, with that inverse also in the clock power.",
+      "dependencies": "The settings are complex matrices built from the fixed Pauli shift and clock with powers interpreted using cyclic residues.",
+      "hypotheses": "The prime assumption ensures two is invertible in the odd-dimensional case. The separate two-dimensional branch uses Pauli settings.",
+      "nonvacuity": "Both branches define operators at every available setting, including zero, and the binary branch has exactly two residues.",
+      "quantifiers": "Alice and Bob each have a setting for every residue of the local dimension. The two settings are indexed independently.",
+      "scope_and_credit": "The cited paper supplies the measurement choices that specify this family of orthogonality graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at index zero is the identity term and is included in both the qubit and odd-prime branches.",
+      "clause": "normalized-local-spectral-projector",
+      "conclusion": "The normalized Fourier sum projects onto the stated eigenvalue, preserving the orthogonality relation used in the paper.",
+      "definitions": "The complex reciprocal of the dimension scales the Fourier sum, whose phase exponent is the negative product of the sum index and the outcome.",
+      "dependencies": "Equations 5 and 7 write the Fourier sums without the scalar. Using normalized projectors on both sides of the rank-one decomposition accounts for the dimension factor in Equation 9.",
+      "hypotheses": "The local matrices are the two Pauli measurement families, with eigenvalues indexed by the primitive phase.",
+      "nonvacuity": "The prime dimension is positive, making the normalization well-defined and the finite sum nonempty.",
+      "quantifiers": "For each local measurement and each outcome residue, the Fourier sum includes every residue through the finite index type.",
+      "scope_and_credit": "This normalization makes precise the projectors described by Howard, Brennan and Vala and leaves their orthogonality graph intact.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The qubit sign in Equation 66 is the binary case of the same outcome rule, giving two pairs for each of the four setting pairs.",
+      "clause": "bell-selected-product-projectors",
+      "conclusion": "The phase factor selects joint eigenvalue label equal to the negative setting product. Equation 8 splits that joint eigenspace into the stated rank-one products.",
+      "definitions": "The vertex matrix is the Kronecker product of the two local spectral projectors, with Bob’s outcome the negative setting product minus Alice’s outcome.",
+      "dependencies": "Equation 8 and the Bell weights in Equations 66, 68, 70 and 71 determine the sign and the tensor-factor order.",
+      "hypotheses": "The Bell coefficient at power index n is the phase raised to n times the product of the settings, and the local outcome convention comes from Equation 5.",
+      "nonvacuity": "For any two settings, each Alice outcome yields one Bob outcome by cyclic subtraction, so there are dimension-many pairs.",
+      "quantifiers": "The triple ranges over two cyclic setting residues and an arbitrary Alice outcome residue. Each such triple fixes a unique Bob outcome residue.",
+      "scope_and_credit": "The vertex definition is the original Bell decomposition as normalized in the manuscript. The conjecture asks about the graph on those factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two the four pairs of settings and two allowed outcomes per pair give the eight labels in Figure 2.",
+      "clause": "distinct-rank-one-vertices",
+      "conclusion": "Injectivity gives exactly the cube of the local dimension as the size of the image, and trace one with idempotence expresses the rank-one obligation.",
+      "definitions": "The labels are three independent cyclic coordinates. The projection matrices are the normalized spectral products specified in the manuscript.",
+      "dependencies": "The finite cyclic enumeration and the explicit trace and multiplication of the normalized matrices account for both obligations.",
+      "hypotheses": "The projection construction supplies the spectral interpretation. In a finite complex matrix space the trace of an idempotent equals its rank.",
+      "nonvacuity": "The triple type contains the all-zero label for every prime dimension, and the trace-one clause forces each vertex matrix to be nonzero.",
+      "quantifiers": "For each prime dimension, injectivity ranges over every pair of triples. The trace and idempotence claims quantify over every individual vertex.",
+      "scope_and_credit": "The text immediately before Equation 72 gives the order. The paragraph after Equation 68 and Equation 8 describe the corresponding rank-one vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right-hand side specializes to three, ten, thirty-six and seventy-eight in the four dimensions illustrated by the authors.",
+      "clause": "orthogonality-and-regularity",
+      "conclusion": "The count is the product of twice the local dimension minus one and the local dimension minus one, exactly the degree in Equation 72.",
+      "definitions": "Adjacency is zero product of distinct projectors. Zero product is equivalent to orthogonality of the represented one-dimensional subspaces.",
+      "dependencies": "Finite enumeration, complex matrix multiplication and the preceding vertex representation give the loop-free graph degree on the same vertex set.",
+      "hypotheses": "Injectivity identifies distinct triples with distinct projectors, and the spectral construction makes the zero-product adjacency symmetric.",
+      "nonvacuity": "The filter enumerates a finite, inhabited ambient vertex type, and its asserted cardinality is strictly positive at every prime dimension.",
+      "quantifiers": "For each prime and each vertex, Lean counts all cyclic triples that satisfy the adjacency predicate for that vertex.",
+      "scope_and_credit": "The positive direction settles the original regularity question of Howard, Brennan and Vala. The later fixed Trureturing result proves this direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "038d4b826539ebac61e5053022f406367022bb742c2131239c8b88c79227a9bf",
+  "repository": "lean4human/L4H-20261209-162052-080C-HowardBrennanValaCHSHGraphRegularity",
+  "reviewer_operation": "site-review-C2ehOC3-1OhHsvLSqU5bzdwEJ57iSaZqH1XP-NXfPJ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture is the regularity assertion in Equation 72 of the first arXiv version, with the graph order stated in its introductory paragraph. The prime convention and Pauli actions are in Section 2.1.1. Equations 5 through 9 supply the spectral convention and joint-to-local decomposition, and Equations 66 through 71 fix the Bell settings and weights. The source graph is on the rank-one product factors. Injectivity, trace one, idempotence and the full zero-product neighbor count cover the order, the vertex representation and the proposed regularity for every prime including two. The fixed Trureturing proof supplies the positive direction. The graph structure question after Equation 72 and the quantitative questions in Table 5 have their own source positions.",
+  "source_digest": "c678022da52404247a485c9ecfd3c07bdd592da068468cc40df0af80693db14f",
+  "target_id": "proposition"
+}
